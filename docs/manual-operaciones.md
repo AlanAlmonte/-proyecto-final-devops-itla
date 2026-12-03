@@ -17,6 +17,8 @@ Este manual describe los procedimientos necesarios para iniciar, detener, superv
 - Acceso a MongoDB Atlas.
 - Archivo `.env` configurado correctamente.
 
+**Repositorio GitHub:** https://github.com/AlanAlmonte/-proyecto-final-devops-itla
+
 ## 3. Iniciar la aplicación localmente
 
 1. Abrir una terminal en la carpeta raíz del proyecto.

@@ -8,6 +8,8 @@ Este proyecto consiste en una aplicación web para gestionar una lista de tareas
 
 La información se almacena en MongoDB Atlas. El proyecto también incorpora pruebas automatizadas, análisis estático, métricas, registros de actividad, contenedores Docker y un pipeline CI/CD con GitHub Actions.
 
+**Repositorio GitHub:** https://github.com/AlanAlmonte/-proyecto-final-devops-itla
+
 ## 2. Tecnologías utilizadas
 
 | Tecnología | Uso |
