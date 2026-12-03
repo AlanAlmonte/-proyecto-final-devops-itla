@@ -59,7 +59,7 @@ function createApp() {
         tareas: totalTareas,
         segundosActivo: Math.round((Date.now() - metricas.inicio) / 1000)
       });
-    } catch (error) {
+    } catch {
       res.status(500).json({ error: 'Error al consultar las métricas' });
     }
   });
@@ -68,7 +68,7 @@ function createApp() {
     try {
       const tareas = await Tarea.find().sort({ id: 1 });
       res.json(tareas);
-    } catch (error) {
+    } catch {
       res.status(500).json({ error: 'Error al consultar las tareas' });
     }
   });
@@ -99,7 +99,7 @@ function createApp() {
       });
 
       res.status(201).json(tarea);
-    } catch (error) {
+    } catch {
       res.status(500).json({ error: 'Error al crear la tarea' });
     }
   });
@@ -116,7 +116,7 @@ function createApp() {
       await tarea.save();
 
       res.json(tarea);
-    } catch (error) {
+    } catch {
       res.status(500).json({ error: 'Error al actualizar la tarea' });
     }
   });
@@ -132,7 +132,7 @@ function createApp() {
       }
 
       res.json(tarea);
-    } catch (error) {
+    } catch {
       res.status(500).json({ error: 'Error al eliminar la tarea' });
     }
   });
