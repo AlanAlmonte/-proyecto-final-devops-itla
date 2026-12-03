@@ -20,19 +20,28 @@ function createApp() {
     const t0 = Date.now();
 
     res.on('finish', () => {
-      if (res.statusCode >= 500) metricas.errores++;
+  const esError = res.statusCode >= 500;
 
-      if (process.env.NODE_ENV !== 'test') {
-        console.log(JSON.stringify({
-          nivel: 'info',
-          metodo: req.method,
-          ruta: req.path,
-          estado: res.statusCode,
-          ms: Date.now() - t0
-        }));
-      }
-    });
+  if (esError) {
+    metricas.errores++;
+  }
 
+  if (process.env.NODE_ENV !== 'test') {
+    const registro = {
+      nivel: esError ? 'alerta' : 'info',
+      metodo: req.method,
+      ruta: req.path,
+      estado: res.statusCode,
+      ms: Date.now() - t0
+    };
+
+    if (esError) {
+      console.warn('ALERTA: Se detectó un error en el servidor', JSON.stringify(registro));
+    } else {
+      console.log(JSON.stringify(registro));
+    }
+  }
+});
     next();
   });
 
